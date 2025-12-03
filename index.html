@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>We Book Your Doctor’s Appointments For You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Skip phone trees and portals. Text what you need and we book your healthcare appointments for $1 per visit." />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0b1220;
+      --bg-section: #020617;
+      --card: #020617;
+      --primary: #2563eb;
+      --primary-soft: #60a5fa;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.45);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 22px 45px rgba(15, 23, 42, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #1d4ed8 0, transparent 45%),
+        radial-gradient(circle at bottom right, #f97316 0, transparent 40%),
+        #020617;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    header {
+      margin-bottom: 32px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary-soft);
+    }
+
+    .nav-pill {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.3) 0, transparent 55%), #020617;
+      border-radius: 32px;
+      padding: 28px 18px 26px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 34px 32px 32px;
+      }
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.3), transparent 60%),
+        radial-gradient(circle at 85% 100%, rgba(248, 250, 252, 0.12), transparent 60%);
+      opacity: 0.6;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      margin-bottom: 16px;
+      backdrop-filter: blur(14px);
+    }
+
+    .badge span {
+      display: inline-flex;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .hero-highlight {
+      background: linear-gradient(90deg, #60a5fa, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      max-width: 620px;
+    }
+
+    .hero-price {
+      font-weight: 600;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .hero-price strong {
+      font-size: 1.05rem;
+      color: var(--primary-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-soft));
+      color: #f9fafb;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.75);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.65);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 3fr 2fr;
+        gap: 20px;
+      }
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-size: 0.86rem;
+    }
+
+    .hero-card-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 7px;
+      color: #e5e7eb;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .hero-card li {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .hero-card li::before {
+      content: "•";
+      color: #22c55e;
+      font-weight: 700;
+      margin-top: -1px;
+    }
+
+    main {
+      margin-top: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    section {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 22px 22px 20px;
+      }
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.9rem;
+    }
+
+    .list li {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .list li::before {
+      content: "–";
+      color: #6b7280;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .step {
+      padding: 10px 10px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+    }
+
+    .step-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.18);
+      color: #bfdbfe;
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      white-space: nowrap;
+    }
+
+    .pricing-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .pricing-row {
+        flex-direction: row;
+      }
+    }
+
+    .pricing-box {
+      flex: 1;
+      padding: 10px 10px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 70%), rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .cta-inline {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .email-input {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.9rem;
+      min-width: 220px;
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+    }
+
+    .email-input::placeholder {
+      color: #6b7280;
+    }
+
+    .email-input:focus {
+      outline: 2px solid rgba(96, 165, 250, 0.9);
+      border-color: rgba(129, 140, 248, 0.9);
+    }
+
+    a {
+      color: var(--primary-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="nav">
+        <div class="logo">ACCESS&nbsp;OS</div>
+        <div class="nav-pill">Consumer healthcare scheduling · Beta</div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-orbit"></div>
+        <div class="hero-inner">
+          <div class="badge">
+            <span></span>
+            Early access · First booking free
+          </div>
+
+          <h1 class="hero-title">
+            Skip the calls.<br />
+            <span class="hero-highlight">We book your doctor’s appointments for you.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Text us what you need—annual physical, pediatrics, urgent care, specialist—and we handle the scheduling.
+            No phone trees, no hold times, no portal chaos.
+          </p>
+
+          <p class="hero-price">
+            <strong>$1 per scheduled visit.</strong> Pay only when we successfully book for you.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#early-access" class="btn-primary">
+              Get Early Access
+              <span>→</span>
+            </a>
+            <span class="hero-note">Your first booking is free.</span>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-card">
+              <div class="hero-card-title">We fix the annoying parts of care:</div>
+              <ul>
+                <li>Calling multiple clinics and waiting on hold</li>
+                <li>Portals that don’t show real availability</li>
+                <li>Matching visit times to your calendar</li>
+                <li>Rescheduling when something changes</li>
+                <li>Forgetting to book follow-ups or labs</li>
+              </ul>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-title">What you do instead:</div>
+              <ul>
+                <li>Tell us your availability and insurance once</li>
+                <li>Text what you need: “Physical next week”</li>
+                <li>We send options that fit your schedule</li>
+                <li>You approve, we book, you just show up</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2 class="section-title">How it works</h2>
+        <p class="section-subtitle">
+          One simple interface for all your medical appointments. We do the logistics.
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-label">Step 1</div>
+            <div class="step-title">Set your preferences once</div>
+            <p class="muted">
+              Share your availability, insurance, and any preferred clinics or providers. We remember them.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-label">Step 2</div>
+            <div class="step-title">Tell us what you need</div>
+            <p class="muted">
+              Text us: “I need a physical,” “Find pediatrics tomorrow,” or “Reschedule my appointment.”
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-label">Step 3</div>
+            <div class="step-title">We find and book the slot</div>
+            <p class="muted">
+              We search, match times to your calendar, confirm with you, and book the visit end-to-end for $1.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-label">Step 4</div>
+            <div class="step-title">We coordinate when there’s more than one visit</div>
+            <p class="muted">
+              When care requires multiple appointments (like labs and a follow-up), we can also stack and sequence them so your day stays efficient.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">What we can book</h2>
+        <p class="section-subtitle">
+          If a clinic can take an appointment, we can coordinate it.
+        </p>
+        <div class="pill-row">
+          <div class="pill">Primary care</div>
+          <div class="pill">Pediatrics</div>
+          <div class="pill">Women’s health</div>
+          <div class="pill">Urgent care</div>
+          <div class="pill">Dermatology</div>
+          <div class="pill">Telehealth</div>
+          <div class="pill">Mental health (where available)</div>
+          <div class="pill">Specialists</div>
+        </div>
+        <p class="muted" style="margin-top: 10px;">
+          For more complex care (for example, “labs → visit → follow-up”), we coordinate the sequence so you don’t have to juggle it.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Why people use us</h2>
+        <p class="section-subtitle">
+          We remove the friction that makes people delay care.
+        </p>
+        <ul class="list">
+          <li>No more sitting on hold or chasing voicemails</li>
+          <li>After-hours coordination when clinics are closed</li>
+          <li>Appointments that actually fit your calendar</li>
+          <li>One place to handle all your family’s care logistics</li>
+          <li>Less mental load when you or your kids are sick</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">Pricing</h2>
+        <p class="section-subtitle">
+          Clear, simple, and only when we deliver value.
+        </p>
+        <div class="pricing-row">
+          <div class="pricing-box">
+            <strong>$1 per scheduled visit</strong>
+            <p class="muted">
+              You pay only when we successfully book an appointment for you. No subscription required to start.
+            </p>
+          </div>
+          <div class="pricing-box">
+            <strong>Optional extras</strong>
+            <p class="muted">
+              When your care needs multiple visits in a series, we can bundle the coordination for a small flat fee.
+              Family plans with unlimited scheduling are coming soon.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="early-access">
+        <h2 class="section-title">Get early access</h2>
+        <p class="section-subtitle">
+          We’re onboarding a small group of early users. Your first booking is free.
+        </p>
+
+        <div class="cta-inline">
+          <!-- Replace this with your form provider (e.g., Tally, Google Form, Typeform) -->
+          <input
+            type="email"
+            class="email-input"
+            placeholder="Enter your email"
+          />
+          <button class="btn-primary" type="button">
+            Join the Waitlist
+          </button>
+        </div>
+
+        <p class="muted" style="margin-top: 10px;">
+          We only schedule appointments you approve. Your information stays private and you can stop anytime.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Access OS · Healthcare scheduling, done for you.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
